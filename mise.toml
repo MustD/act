@@ -18,7 +18,7 @@
 # Gradle and the JDK it runs on, both pinned exactly; there is no Gradle wrapper and no daemon-JVM criteria
 # (docs/adr/0010-gradle-and-jdk-from-mise.md), so Gradle only exists inside mise's environment. The JDK is also the
 # runtime the desktop .deb bundles: keep it the same build as deploy/relay.Dockerfile's FROM (CLAUDE.md, "Conventions").
-gradle = "9.5.1"
+gradle = "9.8.2"
 java = "temurin-25.0.5.1+2.0.LTS"
 terraform = "1.15.9" # inside versions.tf's "~> 1.15"
 
