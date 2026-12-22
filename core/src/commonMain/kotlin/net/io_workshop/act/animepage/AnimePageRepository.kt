@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.todayIn
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
@@ -51,7 +51,7 @@ class AnimePageRepository(
     private val animeList: AnimeListRepository,
     private val scope: CoroutineScope,
     /** The device's local date, for the automatic rules. A parameter so tests do not depend on the clock. */
-    private val today: () -> LocalDate = { Clock.System.todayIn(TimeZone.currentSystemDefault()) },
+    private val today: () -> LocalDate = { Clock.System.todayIn(TimeZoneContext.System.currentTimeZone()) },
 ) {
     private val _state = MutableStateFlow(AnimePageHistory())
 
