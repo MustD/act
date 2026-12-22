@@ -13,7 +13,7 @@ scripts call the tasks too — so the task names are the interface and the build
 document or script `gradle` directly; add a task. `mise tasks` lists them.
 
 mise also provides the tools: `mise install` once per machine fetches the JDK (`java = "temurin-25.0.5.1+2.0.LTS"`),
-Gradle (`gradle = "9.5.1"`) and Terraform. **There is no Gradle wrapper** (ADR-0010): Gradle exists only inside mise's
+Gradle (`gradle = "9.8.2"`) and Terraform. **There is no Gradle wrapper** (ADR-0010): Gradle exists only inside mise's
 environment — a `mise run` task, `mise exec -- gradle …`, or a shell with `mise activate` — and a shell without mise
 has no `gradle` at all rather than one on some other JDK. `.gitignore` lists the wrapper files because an IDE not
 yet pointed at mise may regenerate them; delete them, do not commit them.
