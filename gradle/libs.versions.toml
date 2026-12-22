@@ -1,35 +1,37 @@
 [versions]
 agp = "9.4.1"
 android-compileSdk = "37"
+# Compose 1.13 requires compileSdk 37.1; targetSdk has no minor.
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "37"
 aboutlibraries = "15.3.0"
 androidx-activity = "1.13.1"
 androidx-appcompat = "1.8.0"
 androidx-browser = "1.10.0"
-# What `composeMultiplatform` resolves to on Android (CMP 1.12.2 → androidx.compose.ui 1.12.1); read it from
+# What `composeMultiplatform` resolves to on Android (CMP 1.13.0 → androidx.compose.ui 1.13.0); read it from
 # org.jetbrains.compose.ui:ui-android's .module when bumping CMP. Only `ui-test-manifest` names it directly.
-androidx-compose = "1.12.1"
+androidx-compose = "1.13.0"
 androidx-core = "1.20.0"
 androidx-core-splashscreen = "1.2.0"
 androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.0"
 androidx-testExt = "1.3.0"
-# Moves in lockstep with `composeMultiplatform` below: Coil 3.6.0 depends on Compose 1.12.0 and
+# Moves in lockstep with `composeMultiplatform` below: Coil 3.7.0 depends on Compose 1.13.0 and
 # drags the whole graph up with it, leaving Skiko behind and failing at run time — not at
 # resolution — with `AbstractMethodError`. Bump the two together or not at all.
-coil = "3.6.3"
-composeMultiplatform = "1.12.2"
+coil = "3.7.0"
+composeMultiplatform = "1.13.0"
 junit = "4.13.2"
 koin = "4.2.2"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-serialization = "1.13.0"
 ktor = "3.6.3"
 logback = "1.6.10"
-# Must match `composeMultiplatform`'s minor (1.12.x ↔ 1.12.0-*).
-material3 = "1.12.0-alpha03"
+# Must match `composeMultiplatform`'s minor (1.13.x ↔ 1.13.*).
+material3 = "1.13.0"
 robolectric = "4.18.1"
 
 [libraries]
@@ -56,7 +58,7 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMul
 compose-uiBackhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "composeMultiplatform" }
 compose-uiTest = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
 # Declares the `ComponentActivity` that `runComposeUiTest` launches on Android. androidx, not JetBrains, so it takes
-# the androidx version CMP resolves to — not CMP's own, which androidx may never publish (there is no 1.12.2).
+# the androidx version CMP resolves to — not CMP's own, which androidx may never publish (there was no 1.12.2).
 androidx-compose-uiTestManifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "androidx-compose" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
