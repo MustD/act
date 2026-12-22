@@ -74,13 +74,14 @@ import net.io_workshop.act.auth.ANIME_PAGE_START_DATE_TAG
 import net.io_workshop.act.auth.ANIME_PAGE_WATCH_STATUS_TAG
 import net.io_workshop.act.auth.ErrorCard
 import net.io_workshop.act.auth.animePageSavingTag
-import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.todayIn
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
+import kotlin.time.Instant
 
 /** The sections of the List Entry, in the order they are drawn; the one a refused Save is reported under comes from it. */
 private enum class EntrySection { Episodes, WatchStatus, Score, Dates }
@@ -392,7 +393,7 @@ internal fun DateRow(
             initialSelectedDateMillis = date
                 ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
                 ?.atStartOfDayIn(TimeZone.UTC)?.toEpochMilliseconds()
-                ?: Clock.System.todayIn(TimeZone.currentSystemDefault()).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),
+                ?: Clock.System.todayIn(TimeZoneContext.System.currentTimeZone()).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),
         )
         DatePickerDialog(
             onDismissRequest = { picking = false },
